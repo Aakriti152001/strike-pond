@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Strike Pond</title>
+<meta name="description" content="Strike Pond: a playful top-down koi pond game. Strike the crocodiles and frogs, switch between Day, Night, Autumn and Spring.">
+<meta name="theme-color" content="#0f4a52">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=Nunito:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><h1>Strike Pond</h1><div id="score"><span>Score</span><b id="sv">0</b></div></div>
+<div id="toast"></div><video id="vid" playsinline muted></video>
+<div id='dock'><button class='tile' id='t-day' aria-label='Day'></button><button class='tile' id='t-night' aria-label='Night'></button><button class='tile' id='t-autumn' aria-label='Autumn'></button><button class='tile' id='t-spring' aria-label='Spring'></button><i class='sep'></i><button id='bs' class='on' aria-label='Sound'></button></div>
+<script src="/game.js"></script>
+</body>
+</html>
