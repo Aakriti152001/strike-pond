@@ -13,3 +13,16 @@ button.on{background:#9fe8c855}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 18px);transform:translateX(-50%);padding:9px 20px;border-radius:20px;background:var(--ui);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid #fff2;opacity:0;transition:opacity .5s;pointer-events:none;text-align:center;font-size:15px}
 #vid{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);width:110px;border-radius:14px;border:1px solid #fff3;transform:scaleX(-1);display:none;opacity:.75}
 @media(max-width:560px){h1{font-size:26px}button{padding:9px 12px;font-size:14px}#vid{width:76px;bottom:80px}}
+
+/* ---- Intro overlay ---- */
+#intro{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 45%,rgba(20,70,72,.14),rgba(10,45,50,.38));-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .7s ease;font-family:'DM Sans',Nunito,system-ui,sans-serif;overflow-y:auto}
+#intro.out{opacity:0;pointer-events:none}
+.intro-card{max-width:560px;text-align:center;color:#f6f1e6;animation:introIn .9s ease both}
+#intro h2{margin:0 0 22px;font:italic 700 clamp(40px,6.4vw,70px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.01em;text-shadow:0 4px 24px rgba(0,30,35,.35)}
+#intro p{margin:0 auto 34px;max-width:480px;font-size:clamp(16px,1.9vw,20px);line-height:1.75;color:rgba(246,241,230,.88);text-shadow:0 1px 14px rgba(0,30,35,.6)}
+#start{font:500 clamp(17px,1.8vw,20px) 'DM Sans',Nunito,system-ui,sans-serif;color:#1d2b29;background:#f4efe4;border:0;border-radius:999px;padding:16px 44px;cursor:pointer;box-shadow:0 8px 24px rgba(0,25,30,.35);transition:transform .15s,box-shadow .15s}
+#start:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,25,30,.4)}
+#start:active{transform:translateY(0) scale(.98)}
+#start:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.intro-on #hud,body.intro-on #dock{visibility:hidden}
+@keyframes introIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
