@@ -9,14 +9,21 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B8%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600&family=Nunito:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,600;1,700&family=Nunito:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/src/style.css">
 </head>
-<body>
+<body class="intro-on">
 <canvas id="c"></canvas>
 <div id="hud"><h1>Strike Pond</h1><div id="score"><span>Score</span><b id="sv">0</b></div></div>
 <div id="toast"></div><video id="vid" playsinline muted></video>
 <div id='dock'><button class='tile' id='t-day' aria-label='Day'></button><button class='tile' id='t-night' aria-label='Night'></button><button class='tile' id='t-autumn' aria-label='Autumn'></button><button class='tile' id='t-spring' aria-label='Spring'></button><i class='sep'></i><button id='bs' class='on' aria-label='Sound'></button></div>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-h">
+  <div class="intro-card">
+    <h2 id="intro-h">Sit by the water<br>for a while.</h2>
+    <p>Click or tap to shoo away the crocodiles and frog, then watch them swim away!</p>
+    <button id="start" type="button">Start Game</button>
+  </div>
+</div>
 <script src="/game.js"></script>
 </body>
 </html>
