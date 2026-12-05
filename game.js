@@ -171,9 +171,9 @@ if(!cl||cl.width!=(W>>1)){cl=mk(W>>1,H>>1);cx2=cl.getContext('2d')}if(fr++%3==0)
 for(const w of weed){w.x+=Math.sin(T*.2+w.y)*3*dt+4*dt;w.y+=Math.cos(T*.15+w.x)*2*dt;if(w.x>W+30)w.x=-30;X.fillStyle='rgba(205,228,70,.9)';for(const[a,b,r]of w.d){X.beginPath();X.arc(w.x+a,w.y+b,r,0,P);X.fill()}}
 for(const d of dust){d.x=(d.x+d.vx*dt+W)%W;d.y=(d.y+d.vy*dt+H)%H;X.fillStyle=`rgba(220,255,245,${d.a*(.6+.4*Math.sin(T+d.x))})`;X.beginPath();X.arc(d.x,d.y,d.r,0,P);X.fill()}
 koi.forEach(k=>{k.upd(dt);k.draw(T)});
-crocs.forEach(c=>{c.upd(dt);c.draw()});turtle.upd(dt);turtle.draw();
+crocs.forEach(c=>{c.upd(introOn?0:dt);c.draw()});turtle.upd(dt);turtle.draw();
 for(const p of pads){const bx=Math.sin(T*.8+p.ph)*2*S,by=Math.cos(T*.7+p.ph)*2*S;X.strokeStyle='rgba(225,255,250,.24)';X.lineWidth=1.5;X.beginPath();X.ellipse(p.x+bx,p.y+by,p.r*1.28+Math.sin(T+p.ph)*2,p.r*1.2,0,0,P);X.stroke();X.fillStyle='rgba(0,30,35,.28)';X.beginPath();X.ellipse(p.x+bx+6*S,p.y+by+9*S,p.r,p.r*.92,0,0,P);X.fill();X.save();X.translate(p.x+bx,p.y+by);X.rotate(p.rot+Math.sin(T*.5+p.ph)*.04);const s=1+Math.sin(T*.9+p.ph)*.01;X.scale(s,s);X.drawImage(p.sp,-p.sp.width/2,-p.sp.height/2);X.restore()}
-padTint();frogs.forEach(f=>{f.upd(dt);f.draw()});drawLotus();
+padTint();frogs.forEach(f=>{f.upd(introOn?0:dt);f.draw()});drawLotus();
 for(let i=rip.length-1;i>=0;i--){const r=rip[i];r.t+=dt;if(r.t>1.5){rip.splice(i,1);continue}if(r.t<0)continue;const k=r.t/1.5,rad=(8+k*120)*S*r.s;X.strokeStyle=`rgba(235,255,250,${.55*(1-k)})`;X.lineWidth=2.4*S*(1-k)+.5;X.beginPath();X.arc(0+r.x,r.y,rad,0,P);X.stroke();X.strokeStyle=`rgba(180,240,235,${.3*(1-k)})`;X.beginPath();X.arc(r.x,r.y,rad*.82,0,P);X.stroke()}
 for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.t+=dt;if(p.t>p.l){parts.splice(i,1);continue}p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.94;p.vy*=.94;const a=1-p.t/p.l;X.fillStyle=`rgba(240,255,255,${a*.85})`;X.beginPath();X.arc(p.x,p.y,p.r*(.6+a*.6),0,P);X.fill()}
 X.restore();for(let i=peb.length-1;i>=0;i--){const p=peb[i];p.t+=dt;const u=Math.min(1,p.t/.4),x=p.sx+(p.tx-p.sx)*u,y=p.sy+(p.ty-p.sy)*u,z=Math.sin(u*Math.PI)*120*S,sc=.7+.6*Math.sin(u*Math.PI);X.fillStyle='rgba(0,30,35,.3)';X.beginPath();X.ellipse(x+6*S,y+8*S,5*S,3.5*S,0,0,P);X.fill();const q=X.createRadialGradient(x-1.5*S,y-z-1.5*S,1,x,y-z,7*S*sc);q.addColorStop(0,'#f1ede2');q.addColorStop(1,'#8d887a');X.fillStyle=q;X.beginPath();X.ellipse(x,y-z,7*S*sc,6*S*sc,.5,0,P);X.fill();if(u>=1){peb.splice(i,1);resolve(p.tx,p.ty)}}
@@ -303,16 +303,11 @@ smooth(g,pl);g.fillStyle=theme=='night'?'rgba(40,70,160,.3)':'rgba(15,115,128,.2
 for(const s of[-1,1]){const p=o[1],ex=p.x+p.nx*s*4*S,ey=p.y+p.ny*s*4*S;g.fillStyle='#2a1f1a';g.beginPath();g.arc(ex,ey,2*S,0,P);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(ex-.6*S,ey-.6*S,.7*S,0,P);g.fill()}g.globalAlpha=1;g.filter='none'};
 let cl,cx2,fr=0;
 let duckUntil=0;function duckMusic(){if(!AC||!snd||!mg)return;const t=AC.currentTime,g=mg.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.02,t+.3);g.setValueAtTime(.02,t+1.5);g.linearRampToValueAtTime(.45,t+2.4);duckUntil=performance.now()+1500}
-aInit();if(AC&&AC.resume)AC.resume().catch(()=>{});['pointerdown','keydown','touchstart','click'].forEach(ev=>addEventListener(ev,()=>{aInit();if(AC&&AC.state!='running')AC.resume().catch(()=>{})},true));setTimeout(()=>{if(snd&&AC&&AC.state!='running')toast('Tap anywhere to start the music',4000)},5500);
+aInit();if(AC&&AC.resume)AC.resume().catch(()=>{});['pointerdown','keydown','touchstart','click'].forEach(ev=>addEventListener(ev,()=>{aInit();if(AC&&AC.state!='running')AC.resume().catch(()=>{})},true));
 function lotusSprite(r){const n=Math.ceil(r*2.4+10),c=mk(n,n),g=c.getContext('2d');g.translate(n/2,n/2);lotus(g,r*1.1);return c}
 function drawLotus(){if(theme!='day'&&theme!='night')return;for(const p of pads){if(!p.fl)continue;p.lot=p.lot||lotusSprite(p.r);const bx=Math.sin(T*.8+p.ph)*2*S,by=Math.cos(T*.7+p.ph)*2*S,sw=Math.sin(T*.9+p.ph)*.05,sc=1+Math.sin(T*1.1+p.ph)*.015;X.fillStyle='rgba(0,35,25,.28)';X.beginPath();X.ellipse(p.x+bx+4*S,p.y+by+6*S,p.r*.72,p.r*.66,0,0,P);X.fill();X.save();X.translate(p.x+bx-1*S,p.y+by-2*S);X.rotate(sw);X.scale(sc*1.08,sc*1.08);X.drawImage(p.lot,-p.lot.width/2,-p.lot.height/2);X.restore()}}
-/* Start veil: browsers only allow sound after a first tap/click/key press. If the
-   page could not start audio by itself, show a tap-to-begin veil; that tap starts the music. */
-setTimeout(()=>{if(AC&&AC.state==='running')return;const o=document.createElement('div');o.id='startveil';
-o.style.cssText='position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(6,40,46,.3);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);cursor:pointer;touch-action:manipulation';
-const b=document.createElement('div');b.style.cssText='padding:18px 34px;border-radius:28px;background:rgba(10,52,58,.78);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,0,0,.35);text-align:center;color:#e9f6ef;font:italic 600 26px Fraunces,Georgia,serif';
-b.innerHTML='Tap to begin<div style="font:700 14px Nunito,system-ui,sans-serif;opacity:.8;margin-top:6px">music will start</div>';o.appendChild(b);document.body.appendChild(o);
-const go=e=>{e.stopPropagation();e.preventDefault();aInit();if(AC&&AC.resume)AC.resume().catch(()=>{});o.remove()};
-['pointerdown','click','touchstart','keydown'].forEach(ev=>o.addEventListener(ev,go,{passive:false}));addEventListener('keydown',()=>o.remove(),{once:true});
-if(AC)AC.addEventListener('statechange',()=>{if(AC.state==='running')o.remove()})},600);
-setup();toast('Tap or click the crocodiles and the frog to strike them',5000);requestAnimationFrame(frame);
+let introOn=true;
+(function(){const iv=document.getElementById('intro'),sb=document.getElementById('start');if(!iv||!sb){introOn=false;return}
+const go=()=>{if(!introOn)return;introOn=false;aInit();if(AC&&AC.resume)AC.resume().catch(()=>{});document.body.classList.remove('intro-on');iv.classList.add('out');setTimeout(()=>iv.remove(),800);toast('Tap or click the crocodiles and the frog to strike them',5000)};
+sb.addEventListener('click',go);addEventListener('keydown',e=>{if(introOn&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go()}})})();
+setup();requestAnimationFrame(frame);
